@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adith B K — ECE, Robotics & Short-Form Video</title>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #13171d;
+      --border: #222832;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2.5rem 1.25rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    header {
+      margin-bottom: 2.5rem;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.4rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #061018;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); }
+    section {
+      margin-bottom: 2.25rem;
+    }
+    h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .card-meta {
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="tag">Kerala, India</span>
+      <h1>Adith B K</h1>
+      <p class="subtitle">
+        Electronics &amp; Communication Engineering undergraduate, autonomous robotics builder, and short-form video editor.
+      </p>
+      <div class="cta-row">
+        <a href="mailto:adith@adithbk.com" class="btn btn-primary">Email Me</a>
+        <a href="https://www.youtube.com/@ThumbstickMoments" target="_blank" rel="noopener" class="btn btn-secondary">Thumbstick Moments</a>
+        <a href="https://www.youtube.com/@TerminalTalkShorts" target="_blank" rel="noopener" class="btn btn-secondary">TerminalTalk Shorts</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>What I Work On</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Short-Form Video &amp; Clipping</h3>
+          <p>High-retention podcast highlights, gaming edits, and vertical reels tailored for YouTube Shorts and Instagram.</p>
+          <div class="card-meta">Kdenlive &bull; Shotcut &bull; CapCut &bull; Alight Motion</div>
+        </div>
+        <div class="card">
+          <h3>Robotics &amp; Autonomous Drones</h3>
+          <p>Competing in IIT Bombay e-Yantra (Khojo-Drone Stage 2) with simulation-to-flight control, vision markers, and PID tuning.</p>
+          <div class="card-meta">ROS 2 Humble &bull; MuJoCo &bull; Python &bull; C</div>
+        </div>
+        <div class="card">
+          <h3>FPGA &amp; Digital Hardware</h3>
+          <p>Designing digital logic circuits, hardware protection systems, and custom micro FPV drone builds.</p>
+          <div class="card-meta">Verilog HDL &bull; Vijarak Shrike Lite &bull; Embedded</div>
+        </div>
+        <div class="card">
+          <h3>Local Web &amp; Local AI</h3>
+          <p>Building fast, mobile-first service websites for local businesses and experimenting with lightweight local LLM assistants on Linux.</p>
+          <div class="card-meta">HTML/CSS &bull; Arch Linux &bull; Local LLMs</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Adith B K</span>
+      <span>adithbk.com</span>
+    </footer>
+  </div>
+</body>
+</html>
