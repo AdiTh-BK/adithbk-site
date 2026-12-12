@@ -3,175 +3,649 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adith B K — ECE, Robotics & Short-Form Video</title>
+  <title>Adith B K — Interactive Portfolio &amp; JULIE AI</title>
   <style>
     :root {
-      --bg: #0b0d10;
-      --card: #13171d;
-      --border: #222832;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #38bdf8;
-      --accent-hover: #7dd3fc;
+      --bg: #04070d;
+      --panel: rgba(10, 17, 28, 0.72);
+      --border: rgba(56, 189, 248, 0.25);
+      --border-bright: rgba(56, 189, 248, 0.7);
+      --text: #eaf4ff;
+      --muted: #8aa4c2;
+      --cyan: #38bdf8;
+      --glow: rgba(56, 189, 248, 0.35);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    html {
+      scroll-behavior: smooth;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 2.5rem 1.25rem;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
+
+    body {
+      overflow-x: hidden;
+      background: var(--bg);
     }
-    header {
-      margin-bottom: 2.5rem;
+
+    /* Fixed Background Video Stage */
+    #video-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      overflow: hidden;
+      background: #03060c;
     }
-    .tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
+
+    #bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: center center;
+      will-change: transform, filter;
+      filter: brightness(0.75) contrast(1.08);
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(4, 7, 13, 0.25) 0%, rgba(4, 7, 13, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    /* Interactive Click Ripple Canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Top HUD Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      backdrop-filter: blur(12px);
+      background: rgba(4, 7, 13, 0.45);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.6); opacity: 0.45; }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    /* Scroll Progress Bar */
+    #scroll-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #a5f3fc);
+      box-shadow: 0 0 10px var(--cyan);
+      z-index: 30;
+    }
+
+    /* Main Scrollable Content */
+    main {
+      position: relative;
+      z-index: 10;
+    }
+
+    .scroll-section {
+      min-height: 115vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 1.5rem;
+    }
+
+    /* Zoom-reactive HUD Panels */
+    .hud-panel {
+      max-width: 780px;
+      width: 100%;
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.4rem;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(56, 189, 248, 0.06);
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s, box-shadow 0.25s;
+      will-change: transform, opacity;
+    }
+
+    .hud-panel:hover {
+      border-color: var(--border-bright);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75), 0 0 32px rgba(56, 189, 248, 0.16);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
       text-transform: uppercase;
-      color: var(--accent);
+      letter-spacing: 0.12em;
+      color: var(--cyan);
       background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 0.25rem 0.65rem;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.3rem 0.75rem;
       border-radius: 999px;
-      margin-bottom: 0.9rem;
+      margin-bottom: 1rem;
     }
+
     h1 {
-      font-size: 2.25rem;
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.85rem;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.75rem;
     }
-    .subtitle {
+
+    p.lead {
       color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 600px;
+      font-size: 1.08rem;
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
     }
-    .cta-row {
+
+    .btn-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1.4rem;
+      gap: 0.8rem;
     }
+
     .btn {
-      display: inline-block;
-      padding: 0.6rem 1.15rem;
-      border-radius: 8px;
+      cursor: pointer;
+      border: none;
+      padding: 0.72rem 1.3rem;
+      border-radius: 10px;
       font-size: 0.92rem;
       font-weight: 600;
       text-decoration: none;
-      transition: 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
-    .btn-primary {
-      background: var(--accent);
-      color: #061018;
+
+    .btn:active { transform: scale(0.96); }
+
+    .btn-cyan {
+      background: var(--cyan);
+      color: #03101c;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
     }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary {
-      background: var(--card);
+
+    .btn-cyan:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .btn-secondary:hover { border-color: var(--muted); }
-    section {
-      margin-bottom: 2.25rem;
+
+    .btn-ghost:hover {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
+      transform: translateY(-2px);
     }
-    h2 {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-    .grid {
+
+    /* Interactive Cards Grid */
+    .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 1rem;
+      margin-top: 1.25rem;
     }
+
     .card {
-      background: var(--card);
+      cursor: pointer;
+      background: rgba(6, 12, 22, 0.75);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 1.25rem;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+      position: relative;
+      overflow: hidden;
     }
+
+    .card:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: var(--cyan);
+      background: rgba(12, 24, 42, 0.9);
+    }
+
     .card h3 {
       font-size: 1.05rem;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
+      color: var(--text);
     }
+
     .card p {
+      font-size: 0.88rem;
       color: var(--muted);
-      font-size: 0.92rem;
+      line-height: 1.5;
     }
-    .card-meta {
+
+    .card-hint {
+      display: inline-block;
       margin-top: 0.75rem;
-      font-size: 0.8rem;
-      color: var(--accent);
-      font-weight: 500;
+      font-size: 0.76rem;
+      color: var(--cyan);
+      font-weight: 600;
     }
-    footer {
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.85rem;
+
+    /* JULIE AI Core Widget */
+    .julie-box {
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(145deg, rgba(8, 20, 36, 0.88), rgba(4, 10, 18, 0.92));
+      border-radius: 14px;
+      padding: 1.4rem;
+      margin-top: 1rem;
+    }
+
+    .julie-status {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--cyan);
+    }
+
+    .terminal-log {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      color: #bae6fd;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      min-height: 76px;
+      line-height: 1.5;
+    }
+
+    /* Interactive Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 5, 10, 0.8);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      max-width: 520px;
+      width: 100%;
+      background: #0a1220;
+      border: 1px solid var(--cyan);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 0 50px rgba(56, 189, 248, 0.25);
+      animation: zoomIn 0.22s ease;
+    }
+
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .scroll-cue {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: var(--muted);
+      font-size: 0.84rem;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="tag">Kerala, India</span>
-      <h1>Adith B K</h1>
-      <p class="subtitle">
-        Electronics &amp; Communication Engineering undergraduate, autonomous robotics builder, and short-form video editor.
-      </p>
-      <div class="cta-row">
-        <a href="mailto:adith@adithbk.com" class="btn btn-primary">Email Me</a>
-        <a href="https://www.youtube.com/@ThumbstickMoments" target="_blank" rel="noopener" class="btn btn-secondary">Thumbstick Moments</a>
-        <a href="https://www.youtube.com/@TerminalTalkShorts" target="_blank" rel="noopener" class="btn btn-secondary">TerminalTalk Shorts</a>
-      </div>
-    </header>
+  <div id="scroll-bar"></div>
 
-    <section>
-      <h2>What I Work On</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Short-Form Video &amp; Clipping</h3>
-          <p>High-retention podcast highlights, gaming edits, and vertical reels tailored for YouTube Shorts and Instagram.</p>
-          <div class="card-meta">Kdenlive &bull; Shotcut &bull; CapCut &bull; Alight Motion</div>
+  <!-- Background Video Scrubbed & Zoomed by Scroll -->
+  <div id="video-stage">
+    <video id="bg-video" src="./video.mp4" muted playsinline preload="auto"></video>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- Click Burst Particle Layer -->
+  <canvas id="fx-canvas"></canvas>
+
+  <nav>
+    <div class="brand"><span class="pulse-dot"></span> ADITHBK.COM</div>
+    <div class="nav-links">
+      <a href="#intro">Start</a>
+      <a href="#julie">JULIE AI</a>
+      <a href="#work">Craft</a>
+      <a href="#contact">Connect</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Section 1: Hero -->
+    <section id="intro" class="scroll-section">
+      <div class="hud-panel zoom-panel">
+        <span class="eyebrow">Kerala, India &bull; Interactive Hub</span>
+        <h1>Adith B K</h1>
+        <p class="lead">
+          ECE undergraduate, autonomous robotics builder, AI developer, and video editor. Scroll down to zoom into the neural core—or click anywhere to interact.
+        </p>
+        <div class="btn-group">
+          <a href="#julie" class="btn btn-cyan">Explore JULIE AI</a>
+          <a href="#work" class="btn btn-ghost">What I Do</a>
+          <button class="btn btn-ghost" onclick="triggerPulse()">Pulse Neural Core</button>
         </div>
-        <div class="card">
-          <h3>Robotics &amp; Autonomous Drones</h3>
-          <p>Competing in IIT Bombay e-Yantra (Khojo-Drone Stage 2) with simulation-to-flight control, vision markers, and PID tuning.</p>
-          <div class="card-meta">ROS 2 Humble &bull; MuJoCo &bull; Python &bull; C</div>
-        </div>
-        <div class="card">
-          <h3>FPGA &amp; Digital Hardware</h3>
-          <p>Designing digital logic circuits, hardware protection systems, and custom micro FPV drone builds.</p>
-          <div class="card-meta">Verilog HDL &bull; Vijarak Shrike Lite &bull; Embedded</div>
-        </div>
-        <div class="card">
-          <h3>Local Web &amp; Local AI</h3>
-          <p>Building fast, mobile-first service websites for local businesses and experimenting with lightweight local LLM assistants on Linux.</p>
-          <div class="card-meta">HTML/CSS &bull; Arch Linux &bull; Local LLMs</div>
+        <div class="scroll-cue">&darr; Scroll to zoom through the workspace</div>
+      </div>
+    </section>
+
+    <!-- Section 2: JULIE AI -->
+    <section id="julie" class="scroll-section">
+      <div class="hud-panel zoom-panel">
+        <span class="eyebrow">In Active Production &bull; Coming Soon</span>
+        <h2>Producing AI: <span style="color: var(--cyan);">JULIE</span></h2>
+        <p class="lead">
+          I am currently building and training <strong>JULIE</strong>, an intelligent AI assistant designed for fast, natural interaction and real-world utility. JULIE is in active production and will be available soon.
+        </p>
+        <div class="julie-box">
+          <div class="julie-status">
+            <span>SYSTEM: JULIE_CORE // STATUS: TRAINING</span>
+            <span>RELEASE: AVAILABLE SOON</span>
+          </div>
+          <div class="terminal-log" id="julie-log">
+            &gt; Initializing JULIE neural architecture...<br>
+            &gt; Click "Ping JULIE" below to run a live status check.
+          </div>
+          <div class="btn-group" style="margin-top: 1rem;">
+            <button class="btn btn-cyan" onclick="pingJulie()">Ping JULIE</button>
+            <button class="btn btn-ghost" onclick="openModal('JULIE AI — Coming Soon', 'JULIE is currently in active development. Built to combine fast reasoning, responsive voice/text interaction, and practical daily workflows. Stay tuned on adithbk.com for the early-access launch.')">Read Architecture Note</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <footer>
-      <span>&copy; 2026 Adith B K</span>
-      <span>adithbk.com</span>
-    </footer>
+    <!-- Section 3: Craft & Skills -->
+    <section id="work" class="scroll-section">
+      <div class="hud-panel zoom-panel">
+        <span class="eyebrow">Interactive Modules &bull; Click Any Card</span>
+        <h2>Engineering &amp; Creative Craft</h2>
+        <p class="lead">
+          Click any module below to inspect details or trigger an interactive preview.
+        </p>
+        <div class="cards">
+          <div class="card" onclick="openModal('Video Editing', 'I edit videos—crafting high-retention pacing, clean cuts, motion graphics, sound design, and engaging visual storytelling for creators and brands.')">
+            <h3>I Edit Videos</h3>
+            <p>High-retention cuts, motion graphics, color, and crisp audio storytelling.</p>
+            <span class="card-hint">Click to inspect &rarr;</span>
+          </div>
+          <div class="card" onclick="openModal('AI &amp; Software', 'Developing JULIE AI alongside local LLM experiments, automation scripts, and interactive web interfaces.')">
+            <h3>AI &amp; Interactive Web</h3>
+            <p>Producing JULIE AI and building responsive, motion-driven web experiences.</p>
+            <span class="card-hint">Click to inspect &rarr;</span>
+          </div>
+          <div class="card" onclick="openModal('Robotics &amp; ECE', 'Electronics &amp; Communication Engineering, autonomous drones with ROS 2, and digital hardware design in Verilog.')">
+            <h3>Robotics &amp; Hardware</h3>
+            <p>Autonomous drone navigation, embedded systems, and FPGA digital design.</p>
+            <span class="card-hint">Click to inspect &rarr;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Contact -->
+    <section id="contact" class="scroll-section">
+      <div class="hud-panel zoom-panel">
+        <span class="eyebrow">Direct Link</span>
+        <h2>Let's Build Something</h2>
+        <p class="lead">
+          Want to collaborate on video editing, interactive web projects, or be notified when <strong>JULIE AI</strong> launches? Reach out directly.
+        </p>
+        <div class="btn-group">
+          <a href="mailto:adith@adithbk.com" class="btn btn-cyan">Email adith@adithbk.com</a>
+          <a href="#intro" class="btn btn-ghost">Back to Top &uarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Adith B K &bull; adithbk.com &bull; JULIE AI Coming Soon
+  </footer>
+
+  <!-- Interactive Modal -->
+  <div class="modal-backdrop" id="modal" onclick="closeModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <span class="eyebrow">Module Details</span>
+      <h2 id="modal-title" style="margin-bottom: 0.75rem;">Title</h2>
+      <p id="modal-body" class="lead" style="margin-bottom: 1.5rem;">Details</p>
+      <button class="btn btn-cyan" onclick="closeModal()">Close</button>
+    </div>
   </div>
+
+  <script>
+    const video = document.getElementById('bg-video');
+    const scrollBar = document.getElementById('scroll-bar');
+    const panels = document.querySelectorAll('.zoom-panel');
+
+    // Smooth Scroll-Driven Video Scrubbing & Camera Zoom
+    let targetTime = 0;
+    let currentTime = 0;
+
+    function updateScrollEffects() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
+
+      // Top progress bar
+      scrollBar.style.width = (progress * 100) + '%';
+
+      // Extra CSS zoom on top of the video's native camera zoom
+      const scale = 1 + progress * 0.35;
+      video.style.transform = `scale(${scale.toFixed(3)})`;
+
+      // Map scroll progress to video timestamp
+      if (video.duration && !isNaN(video.duration)) {
+        targetTime = progress * (video.duration - 0.05);
+      }
+
+      // Panel depth zoom as each section enters/leaves viewport center
+      const viewCenter = window.innerHeight / 2;
+      panels.forEach(panel => {
+        const rect = panel.getBoundingClientRect();
+        const panelCenter = rect.top + rect.height / 2;
+        const dist = Math.abs(viewCenter - panelCenter) / window.innerHeight;
+        const clamped = Math.min(dist, 1);
+        const panelScale = 1 - clamped * 0.14;
+        const panelOpacity = 1 - clamped * 0.55;
+        panel.style.transform = `scale(${panelScale.toFixed(3)})`;
+        panel.style.opacity = panelOpacity.toFixed(3);
+      });
+    }
+
+    function animateVideoScrub() {
+      if (video.duration && !isNaN(video.duration)) {
+        currentTime += (targetTime - currentTime) * 0.12;
+        if (Math.abs(video.currentTime - currentTime) > 0.01) {
+          video.currentTime = currentTime;
+        }
+      }
+      requestAnimationFrame(animateVideoScrub);
+    }
+
+    window.addEventListener('scroll', updateScrollEffects, { passive: true });
+    window.addEventListener('resize', updateScrollEffects);
+    video.addEventListener('loadedmetadata', updateScrollEffects);
+    updateScrollEffects();
+    requestAnimationFrame(animateVideoScrub);
+
+    // 3D Tilt on Mouse Move over Panels
+    panels.forEach(panel => {
+      panel.addEventListener('mousemove', (e) => {
+        const rect = panel.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        panel.style.transform = `perspective(1000px) rotateY(${(x * 6).toFixed(2)}deg) rotateX(${(-y * 6).toFixed(2)}deg) scale(1.01)`;
+      });
+      panel.addEventListener('mouseleave', updateScrollEffects);
+    });
+
+    // Interactive JULIE AI Terminal Diagnostics
+    const julieMessages = [
+      "> JULIE_CORE: Neural weights calibrated. Preparing public release...",
+      "> JULIE_CORE: Voice & context pipelines active. Launching soon on adithbk.com.",
+      "> JULIE_CORE: Status nominal. Stay tuned—JULIE will be available soon."
+    ];
+    let msgIndex = 0;
+
+    function pingJulie() {
+      const log = document.getElementById('julie-log');
+      log.innerHTML = `&gt; Pinging JULIE AI...<br>${julieMessages[msgIndex % julieMessages.length]}`;
+      msgIndex++;
+      triggerPulse();
+    }
+
+    // Modal Controls
+    function openModal(title, body) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      document.getElementById('modal').classList.add('open');
+      triggerPulse();
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+    }
+
+    // Interactive Click Particle Burst
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function spawnBurst(x, y, count = 18) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        const speed = 1.5 + Math.random() * 3.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          size: 2 + Math.random() * 2.5
+        });
+      }
+    }
+
+    function triggerPulse() {
+      spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 32);
+    }
+
+    window.addEventListener('click', (e) => {
+      spawnBurst(e.clientX, e.clientY, 16);
+    });
+
+    function renderParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.life > 0.02);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.96;
+        p.vy *= 0.96;
+        p.life -= 0.025;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(56, 189, 248, ${p.life})`;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = '#38bdf8';
+        ctx.fill();
+      });
+      requestAnimationFrame(renderParticles);
+    }
+    requestAnimationFrame(renderParticles);
+  </script>
 </body>
 </html>
